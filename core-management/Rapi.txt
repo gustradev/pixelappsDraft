@@ -1,0 +1,463 @@
+PixelApp
+Mapping Diagram — Technicians & Project Management System
+
+1. High Level System Context
+MARKETING / SALES APP
+        |
+        |  (Sales Order / Ticket)
+        v
+PIXELAPP (PM & TECHNICIANS)
+        |
+        |  (Stock Request / Status)
+        v
+WAREHOUSE & STOCK SYSTEM
+
+Penjelasan singkat
+
+
+Marketing & Sales hanya membuat Sales Order (SO)
+
+
+PixelApp menangani eksekusi kerja (WO, Project, Technicians)
+
+
+Warehouse system menangani stok aktual (movement-based)
+
+
+
+2. Sales Type → System Flow Mapping
+SALES TYPE
+│
+├── AUDIT / SURVEY
+│     └── SO (Survey Ticket)
+│           └── WO (Survey Work Order)
+│                 └── Survey Result
+│                       ├── Close
+│                       └── Create INSTALLATION / MAINTENANCE SO
+│
+├── INSTALLATION
+│     └── SO (Installation Order)
+│           └── WO
+│                 └── PROJECT
+│                       └── Technician Execution
+│
+└── MAINTENANCE
+      └── SO (Maintenance Order)
+            └── WO
+                  ├── Scheduled
+                  ├── On-demand
+                  └── Emergency
+
+Penjelasan singkat
+Sales Type menentukan jenis Work Order dan apakah membentuk Project atau tidak.
+
+3. Sales Order (SO) → Work Order (WO)
+SALES ORDER (SO)
+│
+├── Customer Info
+├── Customer Type
+├── Sales Type
+├── Requested Dates
+├── Package / Order Info
+├── Location Info
+└── Planned SKU List
+        |
+        v
+WORK ORDER (WO)
+
+Penjelasan singkat
+SO adalah sumber data, WO adalah bentuk kerja operasional.
+WO tidak boleh dibuat tanpa SO.
+
+4. Work Order Lifecycle (PM View)
+INBOUND WORK ORDER LIST
+│
+├── WO-001 (Pending)
+├── WO-002 (Pending)
+├── WO-003 (Pending)
+│
+└── Actions
+      ├── Open
+      ├── Change Deadline (notify Sales)
+      ├── Archive
+      └── Launch Project
+
+Penjelasan singkat
+
+
+Semua WO masuk ke Inbound Request View
+
+
+Status otomatis berubah berdasarkan tahap berikutnya
+
+
+Perubahan deadline harus ada alasan dan notifikasi ke Sales
+
+
+
+5. Work Order → Project Creation
+WORK ORDER
+│
+└── Launch Project
+      |
+      v
+PROJECT
+├── Project ID
+├── Project Warehouse
+├── Task Lists
+└── Assigned Resources
+
+Penjelasan singkat
+Tidak semua WO menjadi Project.
+Audit kecil bisa selesai di WO, instalasi & maintenance besar → Project.
+
+6. Project Execution Board (PM Working View)
+PROJECT EXECUTION BOARD
+│
+├── WO-ID-001
+│     ├── Task List
+│     │     ├── Task-01
+│     │     │     ├── SKU List
+│     │     │     └── Assigned Technicians
+│     │     └── Task-02
+│     │
+│     ├── Additional SKU?
+│     │     └── Request SO-REV-N
+│     │
+│     └── Mandor (optional)
+│
+├── WO-ID-002
+└── WO-ID-N
+
+Penjelasan singkat
+
+
+PM mengatur task, teknisi, mandor
+
+
+Tambah SKU tidak langsung ambil barang → request revisi SO
+
+
+
+7. SKU Flow (Planning vs Actual)
+PLANNED SKU (from SO)
+│
+└── PROJECT ISSUE
+      |
+      v
+PROJECT WAREHOUSE
+│
+├── Used
+├── Returned
+└── Wasted
+
+Penjelasan singkat
+
+
+SKU di SO = rencana
+
+
+SKU di Project Warehouse = barang nyata di lapangan
+
+
+
+8. Technician Working View (Mobile)
+TECHNICIAN VIEW
+│
+├── My Assigned WO
+│     ├── Task List
+│     ├── SKU Info (read only)
+│     └── Team Members
+│
+├── Daily Schedule
+│     ├── 08.00 Task A
+│     ├── 09.30 Task B
+│     └── ...
+│
+└── Actions
+      ├── Start Journey (GPS)
+      ├── Arrived (auto radius)
+      ├── Start Work (photo + GPS)
+      └── Finish Work
+
+Penjelasan singkat
+Teknisi tidak mengelola stok, hanya:
+
+
+Melapor status
+
+
+Meminta kebutuhan
+
+
+Menyelesaikan task
+
+
+
+9. Technician → Manager Requests
+TECHNICIAN REQUEST
+│
+├── Need More SKU
+│     └── SO-REV-N
+│           └── PROJECT_ISSUE
+│
+├── Need More Time
+│     └── SLA Change Request
+│
+├── Return Item
+│     └── PROJECT_RETURN
+│
+└── Incident / Damage
+      └── PROJECT_WASTE
+
+Penjelasan singkat
+Semua request teknisi tidak langsung mengubah data,
+melainkan menciptakan event baru (delta).
+
+10. Project Monitoring (Manager / Admin)
+PROJECT MONITORING
+│
+├── Task Progress
+├── Calendar View
+├── Resource Status
+│
+└── Map Monitoring
+      ├── Worker Pin
+      ├── Status (On route / Working / Finished)
+      └── Request Indicator
+
+Penjelasan singkat
+Monitoring bersifat real-time + historis,
+digunakan untuk kontrol SLA dan laporan.
+
+11. Integration with Warehouse System
+PIXELAPP (PROJECT)
+│
+├── PROJECT_ISSUE   → Stock Out
+├── PROJECT_RETURN  → Stock In
+├── PROJECT_WASTE   → Loss
+│
+└── Reference
+      ├── Project ID
+      ├── WO ID
+      └── SO Revision
+
+Penjelasan singkat
+PixelApp tidak menyimpan stok, hanya memicu movement event.
+
+12. Core Mental Model (Ringkas)
+SALES ORDER   = Rencana
+WORK ORDER    = Pekerjaan
+PROJECT       = Eksekusi
+TECHNICIAN    = Pelaksana
+WAREHOUSE     = Fakta Stok
+MOVEMENT      = Kebenaran
+
+
+PixelApp
+End-to-End System Mapping
+Sales → Work Order → Project → Technician → Warehouse
+1. END-TO-END BIG DIAGRAM
+MARKETING / SALES APP
+│
+│  Create Sales Order (SO)
+│  - Sales Type (Audit / Installation / Maintenance)
+│  - Customer Info
+│  - Requested Dates
+│  - Planned SKU List
+│
+▼
+SALES ORDER (SO)
+│
+├── SO DATA (PLAN)
+│     ├── Customer & Location
+│     ├── Sales Type
+│     ├── Requested Visit / Start Date
+│     └── Planned SKU (Recipe)
+│
+▼
+WORK ORDER (WO)
+│
+├── WO HEADER
+│     ├── WO-ID
+│     ├── SO-ID (reference)
+│     ├── Status (Pending / Active / Done / Archived)
+│     ├── Created Date
+│     └── Deadline (changeable + reason + notify sales)
+│
+├── WO DETAILS
+│     ├── Customer Type
+│     ├── Location Type (On-site / In-office)
+│     └── Planned SKU List
+│
+▼
+INBOUND WORK ORDER VIEW (PM / ADMIN)
+│
+├── List / Card View
+│     ├── WO-ID
+│     ├── Sales Type
+│     ├── Status
+│     └── Deadline
+│
+└── ACTIONS
+      ├── Open
+      ├── Change Deadline (notify Sales)
+      ├── Archive
+      └── Launch Project
+            |
+            ▼
+PROJECT
+│
+├── PROJECT CORE
+│     ├── Project-ID
+│     ├── WO-ID
+│     ├── Project Type
+│     ├── Project SLA (PM Level)
+│     ├── Project Start / End Target
+│     └── Project Status
+│
+├── PROJECT WAREHOUSE (VIRTUAL)
+│     ├── Linked to Main Warehouse
+│     └── Stock via Movement Only
+│
+├── TASK MANAGEMENT
+│     ├── Task-List-01
+│     │     ├── Task Name
+│     │     ├── SKU List (from SO)
+│     │     └── Task SLA
+│     ├── Task-List-02
+│     └── Task-List-N
+│
+├── RESOURCE ASSIGNMENT (PM VIEW)
+│     ├── Assigned Workers
+│     │     ├── Worker-001
+│     │     ├── Worker-002
+│     │     └── Worker-N
+│     │
+│     ├── Change Worker Assignment (Allowed)
+│     │     └── Reassign → update Worker SLA DB
+│     │
+│     └── Mandor (Optional)
+│           ├── Internal Mandor
+│           └── Vendor Mandor (+ cost)
+│
+▼
+PROJECT EXECUTION (TECHNICIAN)
+│
+├── TECHNICIAN VIEW (MOBILE)
+│     ├── My Assigned Projects
+│     ├── My Task Lists
+│     ├── SKU Info (Read Only)
+│     └── Team Info
+│
+├── DAILY OPERATION
+│     ├── Start Journey
+│     │     ├── GPS Start Coordinate
+│     │     └── Time Start Journey
+│     │
+│     ├── Arrived (Auto Radius)
+│     │     ├── GPS Validation (±1km)
+│     │     └── Journey Stop
+│     │
+│     ├── Start Work
+│     │     ├── Photo (Camera Only)
+│     │     ├── GPS Coordinate
+│     │     └── Time Start Work
+│     │
+│     └── Finish Work
+│           ├── Photo Evidence
+│           ├── GPS Coordinate
+│           └── Time Finish Work
+│
+▼
+WORKER SLA DATABASE (SEPARATE)
+│
+├── Worker-ID
+│     ├── Task-ID
+│     ├── SLA Start Target
+│     ├── SLA Finish Target
+│     ├── Actual Start Time
+│     ├── Actual Finish Time
+│     └── Performance Status
+│
+▼
+PROJECT SLA DATABASE (PM LEVEL)
+│
+├── Project-ID
+│     ├── Planned Duration
+│     ├── Actual Duration
+│     ├── Delay Reason (if any)
+│     └── Project Performance
+│
+▼
+TECHNICIAN REQUESTS
+│
+├── Need More SKU
+│     └── SO-REV-N
+│           └── PROJECT_ISSUE
+│
+├── Need More Time
+│     └── SLA Change Request
+│
+├── Return Remaining SKU
+│     └── PROJECT_RETURN
+│
+└── Damage / Loss
+      └── PROJECT_WASTE
+│
+▼
+WAREHOUSE & STOCK SYSTEM
+│
+├── PROJECT_ISSUE   (OUT)
+├── PROJECT_RETURN  (IN)
+├── PROJECT_WASTE   (LOSS)
+│
+└── STOCK_MOVEMENT (IMMUTABLE LEDGER)
+      └── STOCK_SNAPSHOT (DERIVED)
+
+2. SLA SEPARATION (PENTING)
+SLA LAYER
+│
+├── PROJECT SLA (PM)
+│     ├── Target Start / End
+│     ├── Overall Delay
+│     └── Project Performance
+│
+└── WORKER SLA (PER PERSON)
+      ├── Worker-ID
+      ├── Task-ID
+      ├── Start / Finish Time
+      ├── Evidence (Photo + GPS)
+      └── Individual Performance
+
+
+Penjelasan
+
+PM dinilai dari Project SLA
+
+Worker dinilai dari Worker SLA, tidak saling tercampur
+
+Reassign worker → tidak mengubah histori SLA lama
+
+3. ASSIGNMENT RULE (PM VIEW)
+PM ASSIGNMENT RULE
+│
+├── Assign Worker
+├── Change Worker
+│     ├── Close SLA old worker
+│     └── Create SLA record new worker
+│
+└── Mandor
+      ├── Add
+      ├── Change
+      └── Remove
+
+4. CORE SYSTEM PRINCIPLES (FINAL)
+Sales Order  = Rencana
+Work Order   = Tiket Kerja
+Project      = Eksekusi
+Task List    = Unit Kerja
+Worker SLA   = Kinerja Individu
+Project SLA  = Kinerja PM
+Warehouse    = Fakta Stok
+Movement     = Kebenaran Data

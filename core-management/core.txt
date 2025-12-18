@@ -1,0 +1,110 @@
+sekarang kita akn baut untuk flow aplikasi mapping pixelapp technitians & project management
+dari tim marketing nanti kan ada jenis atau type dari penjualan>
+
+penjualan type itu untuk saat ini ada 3 mungkin bisa bertambah suatu saat|
+
+-Audit/Survey SO (audit/survey) (free audit/ sales audit(ada revenuew atau tidak))> peruntukan untuk baik project scope, masyarakat umum, instansi pemerintah dll, corporate, dll ( akan ada informasinya dari SO)
+-instalasi> Project, direct(bisa cctv,fiber,acess potn,  dll produk instalasi bisa banyak di database sales nantinya, tipe customernya juga kan ada scope B2b Big Project, Instasi, corporate, customer langsung datang misalkan isntall os laptop, ada juga instalasi cctv di rumahnya dan sebagainya)
+-maintenance (sifatnya Kontrak dan ada yang terjadwal, ada yang seperlunya clients, ada yang bisa dadakan ada kerusakan dll karna kan kadang ada order sales yang dia instalasi aja tanpa maintenance, ada yang cuma minta maintenance sudah instalasi rmekas sendiri dll )
+
+--------------------
+
+SO(detail info diatas taddi akan ada infonya di SO (sales-order/ticket-order/work-order))
+di SO setelah dapat informasi detail apa itu so nya dan dijadikan WO atau work order detail akan ada> requirements work order>
+
+<nah semua ini akan masuk di view project manager, admin, super admin  berupa list inbound request atau Work Order card tickets list>    
+requirements data Work-order dari SO>
+            - customer info details
+            - customer type dan semua info diatas intinya
+            - termasuk visit/projectstart/servicestart/workstart date requested by customer(ada datanya annti dari SO)
+            - Package info details/order info details
+            - locations details (baik yang di kerjakan di kantor seperti instalasi software laptop/ perbaikan printer/dll atau project2 instalasi, service, maintenance, survey di luar kantor)
+            -project recipies (isinya list SKU yang di butuhkan untuk memenuhi atau yang dipesan atau yang direncanakan)
+
+
+bentuk: list tabel( work-order id, order id, status(active/done/pending)-"status ini otomatis di update jika tahap selanjutnya dilakukan atau ada call pointnya",work-id-created,work-id-dateline(bisa diubah flexible tapi perubahan harus ada kolom alasan perubahan, dan kategori perubahan, ada form perubahan yang nanti di notified ke sales team (mungkin kayak notified call gitu ya atau API ya? atau signal? untuk annti bsia di tangkap oleh module sales nantinya kita fokus sama module app ini aja dulu)) )
+action: Klik, archived, changes dates (notified only to sales team no need approval)
+
+<nah semua ini akan masuk di view project manager, admin, super admin  berupa list inbound request atau Work Order card tickets list>  
+
+
+----------------------------------------------------------
+<view technitian & project managements working view? atau apa namanya bagusnya?>
+nanti akan perlu view>
+
+[WO-TYPE] -shortByDateline-
+    |------[WO-IDinfo]
+    |           |--------[wo-task-list-id(kalau belum ada ada button "+"(register/add wo-task-list-id-name-dll))]
+    |                               |---drag and drop [tasklistid-SKU-list] base on WD-SKU-List that need to be deliver, perlu tambahan SKU selain di woskulist? klik button "+"(request-SOREV01,02,03,04,dst)=> ---->[onclick=>   [ popup-assignto-tecnitianroles-user-id#ableto-multiple-people-selections(assign as workers/pengawas-lapangan?)] need vendor-mandor? button "+" addon mandor(form mandor info & cost detail)already add mandor?chooseMandorIDdetailsAddform]------>>>this all warped popup action: save(database),draft(localstorage),(remove?),ExistingPWOID?(monitoringView), NewWO-ID?-LaunchProject?iflaunch> ||view-WO-ID-INFO-(push-request-data-add-to-allworkersid(ifMandor-add-to-mandor-list-works-db))||>header to WO-ID-INFO-MonitoringView
+    |
+    |------[WO-IDinfo2] (button-expand-veiw "+" wotasklistdll)
+    |------[WO-IDinfo-n] +           
+    |
+----------------------------------------------------------
+<view MonitoringView project-manager, admin, superadmin>
+nanti akan perlu view >
+[title-choosed-WO-IDinfo]
+[wo-task-list-id(kalau belum ada ada button "+"(register/add wo-task-list-id-name-dll))]
+        |---drag and drop [tasklistid-SKU-list] base on WD-SKU-List, perlu tambahan SKU selain di woskulist? klik button "+"(request-SOREV01,02,03,04,dst)| 
+                                                    |---tecnitianroles-user-id001(assign as info)
+                                                    |--- mandor_id001 (onclick-mandor_detail_popup_canbechanges,save) [delete button/delete-mandor?]
+                                                    |--- need vendor-mandor? button "+" addon mandor(form mandor info & cost detail)/already add mandor?ChooseMandorIDdetailsadd
+        ----------View Calendar task delivery------------------
+            ---------Weeks[1]---------------------------------------------------------------[week2]---[weekFinals?] Need add week? "+"
+|           |Days[1]dayname,dates                                                           | Days[2] | day[EOW]
+|08.00      |addFormWorkers(TaskListAssigned(SLA Target Start Hour/dates & SLA Finish work that day)(this form is popup1q))-tasklistid-name (whos working this hour at this task?) |
+|08.10      |add/lsitedalready-tasklistid-name (whos working this hour at this task?) | [indicator-icon{onclickPopupInfo(Problems/needAprovalRequestfromWorkers/)}]
+|08.20      |-tasklistid-name (whos working this hour at this task?) |
+|dst        |-tasklistid-name (whos working this hour at this task?) |
+                                                    
+--------------------------------------------------------------------------
+Monitor Project manager, admin, superadmin view monitoring on map OSM>>
+
+||||map bisa pake globe seperti Cesium? lalu ada pin coordinate active last reported ddari masing2 workers dan status workers(working, go to site project, doing service laptop, etc (taskList&& worker status(anyrequestFromthat juga ada symbolnya)))Pin/Workers Pin Photos on ClickPopupinfodetails(workersInfo, what is workingon?WorkListType, WorkStatus, RequestStatus if any)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+---------------
+Technitians Workers View (staff-worker lapangan)>-------------------------------
+[title-choosed-WO-IDinfo]
+[wo-task-list-id]
+        |[tasklistid-SKU-list]| 
+                 |---tecnitianroles-user-id001(assign as info)list all usertechnictianmemberusers assigned
+                 |---technitianrolesuser002(dst)
+                 |--- mandor_id001 (as info if any)
+
+
+
+                 
+        ----------View Calendar task delivery------------------
+            ---------Weeks[1]---------------------------------------------------------------[week2]---[weekFinals?] Need add week? "+"
+|           |Days[1]dayname,dates                                    | Days[2] | day[EOW]
+|08.00      |-My-Task_ishere? |SLA-Target_start_work
+|08.10      |-My-Task_ishere? |
+|08.20      |-My-Task_ishere? |SLA-Target_fisnish_work
+|08.30      |-OtherTasktid-name (whos working this hour at this task?) |
+|dst        |-tasklistid-name (whos working this hour at this task?) |
+
+
+
+Daily View------------------
+ViewListKanban>
+[my-today-project][buton jalan ke loasi?(startonclick->info saved: coordinate user start-record time start)] [sudah sampai?> userCoordinate around ProjectIdRow 1km Radius Auto arrive>timer in journey stop(status-arrived)] - && - other button> SLA-Target_start_work (onclickpopupinfo(Details(StartWorkRecordNeedSubmit:PictureFromUserCamNotFile)-userCoordinate osm while taking picture on start Working on site- Time Start Working start counting-) && Button FinishWork?SLAWorkingtimingStopReocrdTime then save to DB UserWorkerInfoDetailWorkTasklistOnProjectIdonWorkersInfoWorkDetail
+[my-today-2nd-project/service/worktype-tasklist]
+
+Todo List Today
+|           |Days[Today]dayname,dates                                    
+|08.00      |-My-Task_ishere? |
+|08.10      |-My-Task_ishere? |
+|08.20      |-My-Task_ishere? |
+|08.30      |-OtherTasktid-name (whos working this hour at this task?) |
+|dst        |-tasklistid-name (whos working this hour at this task?) |
+
+
+
+----------------------------------
+
+---all this request to Manager/PM ---
+----------> Need-More-SKU/Add-SKU?>Form-RequesttoManagerProject>SO-REV-N FORM |PROJECT_ISSUE |request to Manager/PM
+----------> Need-More_time?-Form Request longer SLA Finish Task CHange|
+----------> afterFinish> Ada barang sisaorno?> SalesOrderReturn| PROJECT_RETURN
+----------> ETC sesuaikan dengan Warehousesystemkita

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel Solusindo • System Mapping — Sales App (B2B & Reseller)</title>
+
+  <!-- Tailwind (Presentation / Proposal draft) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===============================
+       PRINT — HARD SAFE (NO CUT)
+       =============================== */
+    @page { size: A4 portrait; margin: 14mm; }
+
+    @media print {
+      html, body { background:#fff !important; }
+      body { color:#000; }
+
+      .no-print { display:none !important; }
+      .shadow, .shadow-sm, .shadow-md, .shadow-lg { box-shadow:none !important; }
+
+      section, article, .print-avoid, .print-block, pre {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-break { break-before: page; page-break-before: always; }
+      h1,h2,h3 { break-after: avoid; page-break-after: avoid; }
+
+      pre {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+      }
+
+      .sticky { position: static !important; }
+      a { text-decoration:none !important; color:inherit !important; }
+    }
+
+    @media screen {
+      .bg-grid {
+        background-image:
+          linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+    }
+  </style>
+
+  <script>
+    function copyBlock(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      navigator.clipboard?.writeText(el.innerText);
+    }
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+<!-- TOP BAR -->
+<div class="no-print sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-8 w-auto">
+      <div>
+        <div class="text-sm font-semibold">System Mapping</div>
+        <div class="text-xs text-slate-500">Pixel Sales App • B2B Project & Reseller</div>
+      </div>
+    </div>
+    <button onclick="window.print()" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">
+      Print / Save PDF
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="bg-grid">
+  <div class="mx-auto max-w-6xl px-4 pt-10 pb-8">
+    <div class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row gap-6 justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-6">
+              <span class="text-xs font-semibold text-slate-500">Proposal-ready • Print-safe A4</span>
+            </div>
+            <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold">
+              System Mapping — Pixel Sales App
+            </h1>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Sistem <span class="font-semibold">Sales Team & Client Management</span> untuk
+              <span class="font-semibold">B2B Project</span> dan <span class="font-semibold">Reseller</span>,
+              dengan pendekatan <span class="font-semibold">field sales (visit + geo + photo)</span>,
+              pipeline tracking, SLA performance, dan pembuatan <span class="font-semibold">Sales Order (SO)</span>
+              terintegrasi ke Project & Technician Apps.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 min-w-[260px]">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Field Activity</div>
+              <div class="font-bold">Sales Visit</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Pipeline</div>
+              <div class="font-bold">Client Deal</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Control</div>
+              <div class="font-bold">Sales SLA</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Integration</div>
+              <div class="font-bold">Project Ops</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t bg-slate-900 text-white p-4 text-sm grid sm:grid-cols-3 gap-3">
+        <div>Visit = Evidence-based</div>
+        <div>Pipeline = Measurable</div>
+        <div>SO = Execution Trigger</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="mx-auto max-w-6xl px-4 pb-12 space-y-6">
+
+<!-- SECTION A -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">A. End-to-End Sales Flow</h2>
+    <p class="mt-2 text-slate-600">
+      Alur lengkap dari canvasing sales hingga terbentuknya Sales Order (SO).
+    </p>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+SALES CANVASSING
+│
+├─ Client Visit
+│   ├─ GPS (OSM Coordinate)
+│   ├─ Photo Evidence
+│   └─ Visit Notes
+│
+├─ Client Status Update
+│   ├─ Prospect
+│   ├─ Follow-up
+│   ├─ Quotation
+│   └─ Deal / Lost
+│
+├─ Pipeline Tracking
+│
+└─ Sales Order (SO)
+    ├─ Project
+    ├─ Installation
+    └─ Service
+</pre>
+  </div>
+</section>
+
+<!-- SECTION B -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">B. Frontend Hierarchy (Sales App)</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+SALES APP FRONTEND
+│
+├─ Sales Executive (Mobile)
+│   ├─ Today Visit
+│   ├─ Client Visit (GPS + Photo)
+│   └─ My Pipeline
+│
+├─ Sales Client Manager
+│   ├─ Assigned Clients
+│   ├─ Client Progress
+│   └─ Create Sales Order
+│
+├─ Sales Manager
+│   ├─ Team Movement (Map)
+│   ├─ Pipeline Overview
+│   └─ SLA Monitoring
+│
+└─ Admin (Read Only)
+    └─ Reporting & Export
+</pre>
+  </div>
+</section>
+
+<!-- SECTION C -->
+<section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">C. Client Visit & Evidence Logic</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+CLIENT VISIT
+│
+├─ Start Visit
+│   ├─ Capture GPS (OSM)
+│   └─ Timestamp
+│
+├─ Documentation
+│   ├─ Photo
+│   └─ Notes
+│
+├─ Client Information
+│   ├─ PIC
+│   ├─ Phone / Email
+│   ├─ Address
+│   └─ Category
+│
+└─ Visit Result
+    ├─ Prospect
+    ├─ Follow-up
+    ├─ Quotation
+    └─ Not Interested
+</pre>
+  </div>
+</section>
+
+<!-- SECTION D -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">D. Sales SLA & Reporting</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+SALES SLA
+│
+├─ Visit SLA
+│   ├─ Visits / Day
+│   └─ Visits / Week
+│
+├─ Deal SLA
+│   ├─ Deals / Week
+│   └─ Deals / Month
+│
+├─ Pipeline Velocity
+│   └─ First Visit → Closed Deal
+│
+└─ Reporting
+    ├─ Client Acquisition
+    ├─ Client Status
+    ├─ Weekly Visit / Deal / Lost
+    └─ Profit Target vs Actual (Manual)
+</pre>
+  </div>
+</section>
+
+<!-- SECTION E -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">E. Integration with Project & Technician Apps</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+Sales App
+  └─ Sales Order (SO)
+       ↓
+Project Ops
+  └─ Work Order
+       ↓
+Technician App
+  └─ Progress & Evidence
+       ↑
+Sales App
+  └─ Client Status Update
+</pre>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm mx-auto max-w-6xl mb-10">
+  <div class="p-6 sm:p-8 flex justify-between text-xs text-slate-500">
+    <div class="flex items-center gap-3">
+      <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-6">
+      <span>Pixel Solusindo</span>
+    </div>
+    <div>Sales App • System Mapping • v1</div>
+  </div>
+</footer>
+
+</body>
+</html>

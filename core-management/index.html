@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel Solusindo • System Mapping — PixelApp (Technicians & PM) End-to-End</title>
+
+  <!-- Tailwind (Presentation / Proposal draft) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===============================
+       PRINT — HARD SAFE (NO CUT)
+       =============================== */
+    @page { size: A4 portrait; margin: 14mm; }
+
+    @media print {
+      html, body { background:#fff !important; }
+      body { color:#000; }
+
+      .no-print { display:none !important; }
+      .shadow, .shadow-sm, .shadow-md, .shadow-lg { box-shadow:none !important; }
+      .ring-1 { box-shadow:none !important; }
+
+      /* Avoid cards being cut */
+      section, article, .print-avoid, .print-card, .print-block, pre {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Force safe breaks */
+      .print-break { break-before: page; page-break-before: always; }
+      h1,h2,h3 { break-after: avoid; page-break-after: avoid; }
+
+      /* Make pre wrap in print */
+      pre { white-space: pre-wrap !important; word-break: break-word !important; overflow: visible !important; }
+
+      /* Disable sticky header during print */
+      .sticky { position: static !important; }
+
+      a { text-decoration: none !important; color: inherit !important; }
+    }
+
+    /* Subtle grid background for screen only */
+    @media screen {
+      .bg-grid {
+        background-image:
+          linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+    }
+
+    pre { white-space: pre; overflow-x: auto; }
+  </style>
+
+  <script>
+    function copyBlock(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const text = el.innerText;
+      navigator.clipboard?.writeText(text);
+      const btn = document.querySelector(`[data-copy="${id}"]`);
+      if(btn){
+        const old = btn.innerText;
+        btn.innerText = "Copied";
+        setTimeout(()=>btn.innerText = old, 1200);
+      }
+    }
+    function toggleAll(open=true){
+      document.querySelectorAll("details").forEach(d=> d.open = open);
+    }
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+  <!-- TOP BAR (screen only) -->
+  <div class="no-print sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png"
+          alt="Pixel Solusindo"
+          class="h-8 w-auto"
+        />
+        <div class="hidden sm:block">
+          <div class="text-sm font-semibold leading-tight">System Mapping</div>
+          <div class="text-xs text-slate-500 leading-tight">PixelApp • Technicians & Project Management • End-to-End</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAll(true)" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">
+          Expand All
+        </button>
+        <button onclick="toggleAll(false)" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">
+          Collapse All
+        </button>
+        <button onclick="window.print()" class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="bg-grid">
+    <div class="mx-auto max-w-6xl px-4 pt-10 pb-8">
+      <div class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                <!-- inline svg mark -->
+                <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M10 14c0-2.2 1.8-4 4-4h20c2.2 0 4 1.8 4 4v20c0 2.2-1.8 4-4 4H14c-2.2 0-4-1.8-4-4V14Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 18h16M16 24h10M16 30h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png"
+                    alt="Pixel Solusindo"
+                    class="h-6 w-auto"
+                  />
+                  <span class="text-xs font-semibold text-slate-500">Proposal-ready • Print-safe A4</span>
+                </div>
+                <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  System Mapping — PixelApp (Technicians & Project Management)
+                </h1>
+                <p class="mt-2 text-slate-600 max-w-2xl">
+                  End-to-end flow dari <span class="font-semibold">Marketing/Sales</span> → <span class="font-semibold">Work Order</span> →
+                  <span class="font-semibold">Project Execution</span> → <span class="font-semibold">Technician Evidence (Photo+GPS)</span> →
+                  <span class="font-semibold">Warehouse Movement</span> dengan pemisahan <span class="font-semibold">Project SLA (PM)</span> dan
+                  <span class="font-semibold">Worker SLA (per person)</span>.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 min-w-[260px]">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="text-xs text-slate-500">SLA Layer 1</div>
+                <div class="mt-1 font-bold">Project SLA</div>
+                <div class="text-xs text-slate-500 mt-1">PM performance</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="text-xs text-slate-500">SLA Layer 2</div>
+                <div class="mt-1 font-bold">Worker SLA</div>
+                <div class="text-xs text-slate-500 mt-1">per person tracking</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="text-xs text-slate-500">Evidence</div>
+                <div class="mt-1 font-bold">Finish Work</div>
+                <div class="text-xs text-slate-500 mt-1">Photo + GPS</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="text-xs text-slate-500">Assignment</div>
+                <div class="mt-1 font-bold">PM Reassign</div>
+                <div class="text-xs text-slate-500 mt-1">allowed (tracked)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-slate-900"></span> SO = Plan
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-slate-900"></span> WO = Execution Ticket
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-slate-900"></span> Movement = Truth
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-slate-900"></span> Worker SLA stored separately
+            </span>
+          </div>
+        </div>
+
+        <!-- Key Rules strip -->
+        <div class="border-t border-slate-200 bg-slate-900 text-white">
+          <div class="p-4 sm:p-5 grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="flex gap-3">
+              <div class="mt-0.5">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div><span class="font-semibold">PM</span> mengelola Project SLA + assignment</div>
+            </div>
+            <div class="flex gap-3">
+              <div class="mt-0.5">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div><span class="font-semibold">Worker SLA</span> per person (tracking terpisah)</div>
+            </div>
+            <div class="flex gap-3">
+              <div class="mt-0.5">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+                </svg>
+              </div>
+              <div><span class="font-semibold">Finish Work</span> wajib Photo + GPS</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="mx-auto max-w-6xl px-4 pb-12 space-y-6">
+
+    <!-- SECTION: BIG END-TO-END -->
+    <section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">A. End-to-End Diagram (Single View)</h2>
+            <p class="mt-2 text-slate-600 max-w-3xl">
+              Diagram besar dari Sales → WO → Project → Technician Evidence → SLA Layer → Warehouse Movement.
+              Dirancang supaya mudah dipresentasikan dan aman saat print A4.
+            </p>
+          </div>
+          <button data-copy="artE2E" onclick="copyBlock('artE2E')" class="no-print rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">
+            Copy Diagram
+          </button>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 print-block">
+<pre id="artE2E" class="text-[12px] sm:text-[13px] leading-5 text-slate-800">
+MARKETING / SALES APP
+│
+│  Create Sales Order (SO)
+│  - Sales Type (Audit / Installation / Maintenance)
+│  - Customer Info + Location
+│  - Requested Dates (visit/start/service)
+│  - Planned SKU List (recipe)
+│
+▼
+SALES ORDER (SO)  [PLAN]
+│
+▼
+WORK ORDER (WO)  [EXECUTION TICKET]
+│  ├─ WO Header: WO-ID, SO-ID, Status, Created, Deadline
+│  ├─ Deadline Change: reason + category + notify Sales
+│  └─ WO Details: customer type, location type, planned SKU
+│
+▼
+INBOUND WORK ORDER VIEW (PM / ADMIN)
+│  ├─ List / Cards (WO-ID, type, status, deadline)
+│  └─ Actions: Open / Change Deadline / Archive / Launch Project
+│
+▼
+PROJECT  [EXECUTION]
+│  ├─ Project Core: Project-ID, WO-ID, type, status
+│  ├─ Project SLA (PM Level): target start/end, duration, performance
+│  ├─ Project Warehouse (virtual, linked to WH-MAIN)
+│  ├─ Task Lists:
+│  │    ├─ Task-01 (SKU list + Task SLA)
+│  │    ├─ Task-02
+│  │    └─ Task-N
+│  └─ Resource Assignment (PM View):
+│       ├─ Assign Workers (multi)
+│       ├─ Reassign Allowed (change person)
+│       │    └─ create/update Worker SLA record (per person)
+│       └─ Mandor optional (internal/vendor + cost)
+│
+▼
+TECHNICIAN / WORKERS (MOBILE VIEW)
+│  ├─ My Assigned Projects & Tasks
+│  └─ Daily Operation (Evidence Required)
+│       ├─ Start Journey  → GPS + time
+│       ├─ Arrived        → radius validation (±1km) + time
+│       ├─ Start Work     → Photo + GPS + time
+│       └─ Finish Work    → Photo + GPS + time  (MANDATORY)
+│
+├─────────────────────────────────────────────────────────────────────────┐
+│ SLA LAYER (SEPARATED DB)                                                 │
+│                                                                          │
+│  PROJECT SLA DB (PM)               WORKER SLA DB (Per Person)            │
+│  ├─ Project-ID                     ├─ Worker-ID                         │
+│  ├─ Target start/end               ├─ Task-ID / Project-ID               │
+│  ├─ Planned vs actual duration     ├─ SLA start/finish target            │
+│  └─ Project performance            ├─ Actual start/finish time           │
+│                                   └─ Evidence (Photo + GPS)             │
+└─────────────────────────────────────────────────────────────────────────┘
+│
+▼
+TECHNICIAN REQUESTS (EVENTS)
+│  ├─ Need More SKU      → SO-REV-N → PROJECT_ISSUE
+│  ├─ Need More Time     → SLA Change Request
+│  ├─ Return Remaining   → PROJECT_RETURN
+│  └─ Damage / Loss      → PROJECT_WASTE
+│
+▼
+WAREHOUSE & STOCK SYSTEM
+│  ├─ PROJECT_ISSUE   (OUT)
+│  ├─ PROJECT_RETURN  (IN)
+│  ├─ PROJECT_WASTE   (LOSS)
+│  └─ STOCK_MOVEMENT (IMMUTABLE LEDGER) → STOCK_SNAPSHOT (DERIVED)
+</pre>
+        </div>
+
+        <div class="mt-5 grid lg:grid-cols-3 gap-4">
+          <div class="print-avoid rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-2 text-sm font-bold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 4h12v16H6V4Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 8h8M8 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Kenapa SLA dipisah?
+            </div>
+            <p class="mt-2 text-sm text-slate-600">
+              Project SLA mengukur kinerja PM secara keseluruhan. Worker SLA mengukur kinerja per orang (per task)
+              termasuk evidence Photo + GPS. Histori SLA tidak boleh “ketimpa” saat ada reassign.
+            </p>
+          </div>
+
+          <div class="print-avoid rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-2 text-sm font-bold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Reassign worker (PM)
+            </div>
+            <p class="mt-2 text-sm text-slate-600">
+              PM boleh mengganti person assignment. Sistem harus membuat record baru / meneruskan SLA untuk worker baru
+              tanpa menghapus histori worker sebelumnya (audit-ready).
+            </p>
+          </div>
+
+          <div class="print-avoid rounded-2xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-2 text-sm font-bold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12l4 4 12-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Finish Work evidence
+            </div>
+            <p class="mt-2 text-sm text-slate-600">
+              Finish Work wajib Photo + GPS + timestamp. Ini menjadi bukti output pekerjaan, sekaligus menutup SLA per-task
+              untuk worker terkait.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: SLA SEPARATION -->
+    <section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">B. SLA Separation (PM vs Worker)</h2>
+            <p class="mt-2 text-slate-600 max-w-3xl">
+              Ringkasan layer SLA agar jelas: PM level berbeda database dan rule-nya dari Worker SLA per person.
+            </p>
+          </div>
+          <button data-copy="artSLA" onclick="copyBlock('artSLA')" class="no-print rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">
+            Copy SLA
+          </button>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 print-block">
+<pre id="artSLA" class="text-[12px] sm:text-[13px] leading-5 text-slate-800">
+SLA LAYER
+
+PROJECT SLA (PM)
+- project_id
+- target_start_at / target_end_at
+- planned_duration
+- actual_duration
+- delay_reason (optional)
+- project_performance_status
+
+WORKER SLA (Per Person, separate DB)
+- worker_id
+- project_id
+- task_id
+- sla_target_start / sla_target_finish
+- actual_start_at / actual_finish_at
+- evidence_start (photo + gps)  [optional]
+- evidence_finish (photo + gps) [mandatory at Finish Work]
+- worker_performance_status</pre>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5 print-avoid">
+          <div class="text-sm font-bold">Reassign Rule (Audit-safe)</div>
+          <ul class="mt-2 text-sm text-slate-600 space-y-1">
+            <li>• Reassign tidak menghapus histori worker sebelumnya.</li>
+            <li>• Saat reassign: buat record SLA worker baru (atau “handover” task dengan event).</li>
+            <li>• Evidence tetap melekat pada worker yang melakukan aksi Start/Finish Work.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Technician Evidence -->
+    <section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">C. Technician Evidence Flow (Photo + GPS)</h2>
+            <p class="mt-2 text-slate-600 max-w-3xl">
+              Minimal flow untuk menutup SLA per task dan memastikan bukti kerja.
+            </p>
+          </div>
+          <button data-copy="artEvidence" onclick="copyBlock('artEvidence')" class="no-print rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">
+            Copy Evidence
+          </button>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 print-block">
+<pre id="artEvidence" class="text-[12px] sm:text-[13px] leading-5 text-slate-800">
+TECHNICIAN ACTIONS (per task)
+
+Start Journey
+- gps_start
+- start_journey_at
+
+Arrived (auto radius)
+- gps_arrived
+- arrived_at
+- radius_validation (±1km)
+
+Start Work
+- photo_start (camera)
+- gps_start_work
+- start_work_at
+
+Finish Work (MANDATORY)
+- photo_finish (camera)
+- gps_finish_work
+- finish_work_at
+
+Output:
+- update Worker SLA record
+- status task -> completed
+- notify PM monitoring view</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png"
+            alt="Pixel Solusindo"
+            class="h-7 w-auto"
+          />
+          <div>
+            <div class="text-sm font-bold">Pixel Solusindo</div>
+            <div class="text-xs text-slate-500">PixelApp Mapping • Technicians & Project Management • Print-safe A4</div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500">
+          Doc version: <span class="font-semibold">v1</span> • Tailwind draft • Compatible all devices
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

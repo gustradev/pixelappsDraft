@@ -1,0 +1,327 @@
+Pixel Sales App
+Sales Team & Client Management System (B2B Project & Reseller)
+
+Dokumen ini mendefinisikan arsitektur, hirarki sistem, frontend hierarchy, flow kerja sales, serta integrasi Sales App dengan Project Ops, Technician App, Store Ops, dan CRM/Marketing Pixel Solusindo.
+
+Sales App berfokus pada B2B Project, Corporate, dan Reseller, dengan pendekatan field-based sales (canvasing + visit) yang tervalidasi melalui Geo Location + Photo Evidence.
+
+1. Scope & Objectives
+1.1 Tujuan Utama
+
+Mengelola aktivitas lapangan sales
+
+Mencatat client acquisition & pipeline
+
+Mengukur SLA sales performance
+
+Menjadi sumber Sales Order (SO) untuk Project / Installation / Service
+
+Menyediakan visibility real-time untuk Sales Manager
+
+1.2 Target User
+ROLE
+├── Sales Executive
+├── Sales Client Manager
+├── Sales Manager
+└── Admin (Read Only)
+
+2. Global System Hierarchy
+PIXEL PLATFORM
+│
+├── SALES APP (THIS MODULE)
+│
+├── PROJECT OPS
+│   ├── Work Order
+│   ├── Project Management
+│   └── Technician App
+│
+├── STORE OPS APP
+│   └── POS / Daily Ops
+│
+├── INVENTORY CORE
+│   └── Stock Ledger
+│
+└── CRM / MARKETING (Future)
+    └── Client Satisfaction & Review
+
+
+📌 Sales App adalah satu-satunya pintu pembuatan Sales Order (SO)
+📌 Project & Technician tidak boleh membuat SO langsung
+
+3. Core Concepts (Sales Domain)
+3.1 Client
+
+Bisa Prospect, Active Client, atau Closed Deal
+
+Bisa B2B / Corporate / Government / Reseller
+
+3.2 Visit
+
+Aktivitas lapangan sales
+
+Wajib:
+
+Geo location (OSM coordinate)
+
+Photo evidence
+
+Timestamp
+
+3.3 Pipeline
+
+Mengukur perjalanan client dari first contact → deal / lost
+
+4. Sales App – Backend System Hierarchy
+SALES APP
+│
+├── CLIENT MANAGEMENT
+│   ├── Client Master Data
+│   ├── Client Category
+│   └── Client Status
+│
+├── FIELD ACTIVITY
+│   ├── Sales Visit
+│   ├── Geo Location (OSM)
+│   ├── Photo Documentation
+│   └── Visit Outcome
+│
+├── PIPELINE MANAGEMENT
+│   ├── Prospecting
+│   ├── Quotation
+│   ├── Negotiation
+│   ├── Deal (Won)
+│   └── Lost
+│
+├── SALES ORDER (SO)
+│   ├── Project SO
+│   ├── Installation SO
+│   ├── Service SO
+│   └── Future Services
+│
+├── SLA & PERFORMANCE
+│   ├── Visit SLA
+│   ├── Deal SLA
+│   ├── Pipeline Velocity
+│   └── Sales Performance
+│
+└── REPORTING
+    ├── Acquisition
+    ├── Pipeline
+    ├── SLA
+    └── Profit (manual input)
+
+5. Sales App – Frontend Hierarchy (UI / UX)
+5.1 Global Frontend Structure
+SALES APP FRONTEND
+│
+├── AUTH
+│   └── Login
+│
+├── APP SHELL
+│   ├── Header
+│   ├── Navigation
+│   └── Notification
+│
+└── VIEWS (ROLE BASED)
+
+5.2 Sales Executive View (Mobile-first)
+SALES EXECUTIVE DASHBOARD
+│
+├── Today Tasks
+│
+├── Client Visit
+│   ├── Start Visit (GPS)
+│   ├── Capture Photo
+│   ├── Input Client Info
+│   └── Save Visit
+│
+├── Client List
+│   └── Client Detail
+│
+└── My Pipeline
+    ├── Prospect
+    ├── Ongoing
+    ├── Won
+    └── Lost
+
+
+📌 Fokus: lapangan, cepat, valid evidence
+
+5.3 Sales Client Manager View
+SALES CLIENT MANAGER DASHBOARD
+│
+├── Assigned Clients
+│
+├── Client Progress
+│   ├── Visit History
+│   ├── Pipeline Status
+│   └── Notes
+│
+├── Create Sales Order
+│   └── SO Draft & Submit
+│
+└── Performance Summary
+
+5.4 Sales Manager View
+SALES MANAGER DASHBOARD
+│
+├── Team Movement (Map)
+│   ├── Live Location (OSM)
+│   └── Last Activity
+│
+├── All Clients
+│
+├── Pipeline Overview
+│
+├── SLA Monitoring
+│   ├── Visits / Day
+│   ├── Deals / Week
+│   └── Pipeline Velocity
+│
+└── Reporting
+
+
+📌 Map monitoring bersifat private & internal
+
+6. Sales Visit Flow (Field Activity)
+SALES CANVASSING
+│
+├── Select / Create Client
+│
+├── Start Visit
+│   ├── GPS capture (OSM)
+│   └── Timestamp
+│
+├── Documentation
+│   ├── Photo
+│   └── Notes
+│
+├── Client Information
+│   ├── PIC
+│   ├── Phone / Email
+│   ├── Address
+│   └── Category
+│
+├── Visit Outcome
+│   ├── Prospect
+│   ├── Follow-up
+│   ├── Quotation
+│   └── Not Interested
+│
+└── End Visit
+
+7. Client Information Structure (Example)
+CLIENT
+- client_name
+- managed_by (sales user)
+- client_category (prospect / corporate / government / reseller)
+- PIC_name
+- phone
+- email
+- address
+- map_coordinate (OSM)
+- map_share_link (Google Maps URL generated)
+
+
+📌 Tidak menggunakan Google API
+📌 Konversi OSM coordinate → Google Maps URL hanya untuk sharing
+
+8. Pipeline & SLA Metrics
+8.1 SLA Definitions
+SALES SLA
+├── Visit SLA
+│   └── Target visits per day / week
+│
+├── Deal SLA
+│   └── Target deals per week / month
+│
+├── Pipeline Velocity
+│   └── Time from first visit → closed deal
+│
+└── Client Satisfaction
+    └── Review (future CRM module)
+
+9. Sales Order (SO) App
+9.1 SO Types
+
+Project
+
+Installation
+
+Service
+
+Future technician services
+
+9.2 SO Flow
+CLIENT DEAL
+│
+├── Create SO Draft
+│
+├── Quotation
+│
+├── Finalize SO
+│
+└── Submit
+    ├── Project Ops
+    └── Technician App (progress sync)
+
+9.3 SO Integration
+Sales App
+│
+└── Sales Order
+     ↓
+Project Ops
+│
+└── Work Order
+     ↓
+Technician App
+│
+└── Progress Updates
+     ↑
+Sales App (Client Status Update)
+
+10. Reporting
+10.1 Core Reports
+REPORTING
+├── Client Acquisition
+├── Client Status
+├── SLA Target vs Actual
+├── Pipeline Velocity
+├── Weekly Visit / Deal / Lost (Bar Chart)
+└── Profit Target vs Actual (Manual Input)
+
+11. Security & Privacy
+
+Location data:
+
+Internal only
+
+Not exposed to public
+
+Evidence:
+
+Immutable
+
+Client data:
+
+Role-based access
+
+12. Sales App Identity Summary
+Sales App =
+  Field Sales Tracking
+  + Client Pipeline Management
+  + Sales Order Creation
+  + SLA Performance Measurement
+  + Project & Technician Integration
+
+13. Suggestions (Next Evolution)
+
+Auto follow-up reminder
+
+Lead scoring
+
+Deal probability (%)
+
+CRM sync (feedback & satisfaction)
+
+AI pipeline prediction (future)

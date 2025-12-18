@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel Solusindo • System Mapping — Digital Marketing App</title>
+
+  <!-- Tailwind (Presentation / Proposal draft) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===============================
+       PRINT — HARD SAFE (NO CUT)
+       =============================== */
+    @page { size: A4 portrait; margin: 14mm; }
+
+    @media print {
+      html, body { background:#fff !important; }
+      body { color:#000; }
+
+      .no-print { display:none !important; }
+      .shadow, .shadow-sm, .shadow-md, .shadow-lg { box-shadow:none !important; }
+
+      section, article, .print-avoid, .print-block, pre {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-break { break-before: page; page-break-before: always; }
+      h1,h2,h3 { break-after: avoid; page-break-after: avoid; }
+
+      pre {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+      }
+
+      .sticky { position: static !important; }
+      a { text-decoration:none !important; color:inherit !important; }
+    }
+
+    @media screen {
+      .bg-grid {
+        background-image:
+          linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+<!-- TOP BAR -->
+<div class="no-print sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-8 w-auto">
+      <div>
+        <div class="text-sm font-semibold">System Mapping</div>
+        <div class="text-xs text-slate-500">Digital Marketing App • Demand, Brand & Data Engine</div>
+      </div>
+    </div>
+    <button onclick="window.print()" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">
+      Print / Save PDF
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="bg-grid">
+  <div class="mx-auto max-w-6xl px-4 pt-10 pb-8">
+    <div class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row gap-6 justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-6">
+              <span class="text-xs font-semibold text-slate-500">Proposal-ready • Print-safe A4</span>
+            </div>
+            <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold">
+              Pixel Digital Marketing App
+            </h1>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Sistem <span class="font-semibold">Digital Marketing Terintegrasi</span> untuk
+              <span class="font-semibold">B2B, B2C, B2B2C</span> dan future <span class="font-semibold">SaaS</span>,
+              berfungsi sebagai <span class="font-semibold">Demand Engine</span>,
+              <span class="font-semibold">Brand Engine</span>, dan
+              <span class="font-semibold">Data & Insight Engine</span> bagi seluruh ekosistem Pixel.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 min-w-[260px]">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Primary Goal</div>
+              <div class="font-bold">Demand Creation</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Secondary Goal</div>
+              <div class="font-bold">Brand Trust</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Core Asset</div>
+              <div class="font-bold">Customer Data</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Output</div>
+              <div class="font-bold">Revenue Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t bg-slate-900 text-white p-4 text-sm grid sm:grid-cols-3 gap-3">
+        <div>Marketing ≠ Konten saja</div>
+        <div>Marketing = Demand + Data</div>
+        <div>Influence > Vanity Metrics</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="mx-auto max-w-6xl px-4 pb-12 space-y-6">
+
+<!-- SECTION A -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">A. High-Level Architecture</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+DIGITAL MARKETING ECOSYSTEM
+
+CONTENT & BRAND
+│
+├── Website
+├── Articles / Activities
+├── Social Media
+├── Podcast & Video
+│
+▼
+FUNNEL & DEMAND ENGINE
+│
+├── Meta Ads
+├── Google Ads
+├── SEO Lokal
+├── Outreach (Email / LinkedIn / WA)
+│
+▼
+LEAD & CRM DATA
+│
+├── Lead Capture
+├── Qualification
+├── Pipeline
+│
+▼
+OPERATIONS INTEGRATION
+│
+├── Sales Team
+├── Account Team
+├── Technician
+├── Store & Warehouse
+│
+▼
+REPORTING & INSIGHT
+</pre>
+  </div>
+</section>
+
+<!-- SECTION B -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">B. Channel & Content Engine</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+CONTENT CHANNELS
+├── Website & Landing Page (SEO)
+├── Article / Activity (Case Study)
+├── Instagram / Facebook
+├── TikTok
+├── LinkedIn (B2B)
+├── Podcast (YouTube)
+└── Store (B2B / B2C / Corporate)
+</pre>
+<p class="mt-3 text-sm text-slate-600">
+Teknisi, project, dan studi kasus adalah <span class="font-semibold">aset konten utama</span>
+untuk membangun trust market Pixel.
+</p>
+  </div>
+</section>
+
+<!-- SECTION C -->
+<section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">C. Funnel & Demand Engine</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+AWARENESS
+├── Ads (Meta / Google)
+├── SEO Lokal
+├── Social Content
+│
+▼
+LEAD CAPTURE
+├── WhatsApp CTA
+├── Form (Free Audit / Estimation)
+├── Schedule Meeting
+│
+▼
+QUALIFICATION
+├── Location Radius
+├── Budget Range
+├── Urgency
+│
+▼
+CRM PIPELINE
+├── Sales Team
+├── Account Team
+└── Project Execution
+</pre>
+  </div>
+</section>
+
+<!-- SECTION D -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">D. CRM & Customer Journey Data</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+CUSTOMER JOURNEY
+├── First Touch (Ads / SEO / Referral)
+├── Engagement (WA / Email / Meeting)
+├── Decision (Proposal / Deal)
+└── Post-Project (Review / Maintenance / Repeat)
+</pre>
+<p class="mt-3 text-sm text-slate-600">
+Setiap touchpoint <span class="font-semibold">harus tercatat</span>
+untuk analisa influence & assisted conversion.
+</p>
+  </div>
+</section>
+
+<!-- SECTION E -->
+<section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">E. Integration with Other Apps</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+DIGITAL MARKETING INTEGRATION
+├── Store App
+│   └── Transaction & Product Data
+├── Sales App
+│   └── Follow-up & Deal
+├── Account Team App
+│   └── Presales & Proposal Value
+├── Technician App
+│   └── Survey & Project Evidence
+└── Warehouse System
+    └── Availability (Read)
+</pre>
+  </div>
+</section>
+
+<!-- SECTION F -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">F. Automation & Smart Tools</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+AUTOMATION
+├── Custom Email Marketing
+├── Secure Python Chatbot
+├── Lead Auto-Assignment
+├── Follow-up Reminder
+└── Campaign Attribution
+</pre>
+  </div>
+</section>
+
+<!-- SECTION G -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">G. SLA & Performance Metrics</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+MARKETING SLA
+├── Lead Volume / Month
+├── Cost per Lead (CPL)
+├── Lead Quality Ratio
+├── Funnel Conversion Rate
+├── Content Consistency
+└── Assisted Revenue Impact
+</pre>
+  </div>
+</section>
+
+<!-- SECTION H -->
+<section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">H. Reporting & Insight</h2>
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+REPORTING
+├── Campaign Performance
+├── Channel Attribution
+├── Funnel Drop-off
+├── Revenue Contribution
+├── Customer Feedback
+└── Influence Scoring
+</pre>
+<p class="mt-3 text-sm text-slate-600">
+Fokus pada <span class="font-semibold">fakta data</span>,
+bukan vanity metrics.
+</p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm mx-auto max-w-6xl mb-10">
+  <div class="p-6 sm:p-8 flex justify-between text-xs text-slate-500">
+    <div class="flex items-center gap-3">
+      <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-6">
+      <span>Pixel Solusindo</span>
+    </div>
+    <div>Digital Marketing App • System Mapping • v1</div>
+  </div>
+</footer>
+
+</body>
+</html>

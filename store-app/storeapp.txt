@@ -1,0 +1,280 @@
+Pixel Store Ops App
+Store Operations & POS System Specification
+
+Dokumen ini mendefinisikan hirarki sistem, hirarki frontend, serta alur operasional POS untuk aplikasi Store Operations (Store Ops App) Pixel Solusindo.
+
+Aplikasi ini berdiri sendiri, namun terintegrasi secara event-driven dengan:
+
+Inventory Core
+
+Project Ops
+
+Finance
+
+1. GLOBAL SYSTEM HIERARCHY
+PIXEL PLATFORM
+│
+├── STORE OPS APP (POS & Daily Ops)
+│
+├── INVENTORY CORE
+│   ├── Stock Ledger
+│   ├── Snapshot
+│   └── Adjustment
+│
+├── PROJECT OPS
+│   ├── Work Order
+│   ├── Project Warehouse
+│   └── Technician App
+│
+└── FINANCE
+    ├── Invoice
+    ├── Revenue
+    └── Reporting
+
+
+📌 Store Ops App tidak memodifikasi stok langsung
+📌 Semua stok dimutasi lewat Inventory Core
+
+2. STORE OPS APP – SYSTEM HIERARCHY (BACKEND LOGIC)
+STORE OPS APP
+│
+├── STORE DAY
+│   ├── Open Store
+│   ├── Business Date
+│   └── Day Status (OPEN / CLOSED / LOCKED)
+│
+├── SHIFT MANAGEMENT
+│   ├── Open Shift
+│   ├── Active Shift
+│   └── Close Shift
+│
+├── POS TRANSACTIONS
+│   ├── Sales Transaction
+│   ├── Payment
+│   ├── Return / Refund
+│   └── Receipt / Invoice
+│
+├── CUSTOMER HANDLING
+│   ├── Walk-in Customer
+│   └── Registered Customer
+│
+├── DAILY OPERATIONS
+│   ├── Cash Drawer
+│   ├── Cash In / Out
+│   └── Shift Summary
+│
+├── DAILY CLOSE (EOD)
+│   ├── SKU Traffic Generator
+│   ├── Daily Stock Audit
+│   ├── Validation
+│   └── Day Lock
+│
+├── REPORTING
+│   ├── Sales Summary
+│   ├── Payment Breakdown
+│   └── Cashier Performance
+│
+└── INTEGRATION LAYER
+    ├── POS_SALE_COMPLETED (event)
+    ├── POS_RETURN_CREATED (event)
+    └── STORE_DAILY_CLOSED (event)
+
+3. CORE PRINCIPLES (REITERATION)
+
+Store Ops = transaction authority
+
+Inventory Core = stock authority
+
+Daily Close = preventive audit
+
+Locked day = immutable
+
+Semua koreksi = next-day adjustment
+
+4. STORE OPS APP – FRONTEND HIERARCHY (UI / UX)
+4.1 Global Frontend Structure
+STORE OPS FRONTEND
+│
+├── AUTH
+│   ├── Login
+│   └── Role Detection
+│
+├── APP SHELL
+│   ├── Header (Store, Date, Shift)
+│   ├── Sidebar / Bottom Nav
+│   └── Notification Center
+│
+└── VIEWS (by Role)
+
+5. FRONTEND HIERARCHY — BY ROLE
+5.1 Cashier View (Primary POS)
+CASHIER DASHBOARD
+│
+├── POS TERMINAL
+│   ├── Product Search / Scan
+│   ├── Cart
+│   ├── Discount
+│   └── Checkout
+│
+├── PAYMENT VIEW
+│   ├── Cash
+│   ├── QRIS
+│   ├── Transfer
+│   └── EDC
+│
+├── TRANSACTION RESULT
+│   ├── Receipt
+│   └── Print / Share
+│
+├── RETURN / REFUND
+│   └── Transaction Lookup
+│
+└── SHIFT ACTION
+    ├── Open Shift
+    └── Close Shift
+
+
+📌 Fokus: cepat, minim klik, high frequency
+
+5.2 Store Supervisor View
+SUPERVISOR DASHBOARD
+│
+├── LIVE TRANSACTIONS
+│
+├── SHIFT MONITORING
+│   ├── Active Cashiers
+│   └── Cash Difference
+│
+├── RETURN APPROVAL
+│
+└── DAILY OPERATIONS
+    ├── Cash In / Out
+    └── Issue Log
+
+5.3 Store Manager View
+STORE MANAGER DASHBOARD
+│
+├── STORE DAY STATUS
+│   ├── Business Date
+│   └── Lock Status
+│
+├── DAILY CLOSE (EOD)
+│   ├── SKU Traffic List
+│   ├── Physical Count Input
+│   ├── Delta Review
+│   └── Validate & Lock
+│
+├── REPORTS
+│   ├── Sales Summary
+│   ├── Payment Breakdown
+│   └── Stock Traffic
+│
+└── AUDIT HISTORY
+
+
+📌 Hanya Manager yang bisa Daily Close
+
+5.4 Admin / Head Office View (Read-Only)
+ADMIN DASHBOARD
+│
+├── STORE MONITORING
+│   ├── Multi-store Status
+│   └── Daily Close Status
+│
+├── SALES REPORT
+│
+└── EXPORT / ANALYTICS
+
+6. DAILY CLOSE — FRONTEND FLOW DETAIL
+STORE MANAGER
+│
+├── Open Daily Close View
+│
+├── Auto-Generated SKU Traffic
+│   ├── SKU Name
+│   ├── System Qty
+│   └── Physical Qty Input
+│
+├── Delta Highlight
+│
+├── Validation Confirmation
+│
+└── Day Locked
+
+
+UI Rules:
+
+Highlight delta ≠ 0
+
+Mandatory note if delta exists
+
+No edit after lock
+
+7. FRONTEND STATE MANAGEMENT
+STATE
+├── auth
+├── store
+├── shift
+├── cart
+├── payment
+├── dailyClose
+└── syncQueue (offline-ready)
+
+8. FRONTEND → BACKEND EVENT FLOW
+POS UI
+  ↓
+API / Event Dispatcher
+  ↓
+Inventory Core
+  ↓
+Stock Movement Ledger
+
+
+Daily Close:
+
+Daily Close UI
+  ↓
+STORE_DAILY_CLOSED Event
+  ↓
+Inventory Adjustment (if needed)
+
+9. NAVIGATION MODEL (RECOMMENDED)
+Desktop / Tablet
+
+Sidebar navigation
+
+Mobile
+
+Bottom navigation:
+
+POS
+
+Shift
+
+Daily Ops
+
+Reports
+
+Profile
+
+10. ERROR & UX SAFETY RULES
+
+Offline banner when disconnected
+
+Disable checkout if shift closed
+
+Block POS if day locked
+
+Retry sync indicator
+
+Visual confirmation for critical actions
+
+11. SUMMARY — STORE OPS APP IDENTITY
+Store Ops App =
+  Frontline POS
+  + Shift Control
+  + Daily Close Audit
+  + Event-driven Inventory Sync
+
+
+Clean boundary, scalable, audit-ready.

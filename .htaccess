@@ -1,0 +1,54 @@
+# =====================================================
+# PixelApps — SINGLE .htaccess (FINAL)
+# Location: /dmcms/pixelapps/
+# =====================================================
+
+RewriteEngine On
+RewriteBase /dmcms/pixelapps/
+
+# -----------------------------------------------------
+# 1. BASIC SECURITY
+# -----------------------------------------------------
+
+# Disable directory listing
+Options -Indexes
+
+# Block hidden files (.git, .env, etc)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Block internal / documentation files
+<FilesMatch "\.(txt|md|log|env|ini|sql|bak|sh)$">
+  Require all denied
+</FilesMatch>
+
+# -----------------------------------------------------
+# 2. BLOCK /public ACCESS (NOT USED)
+# -----------------------------------------------------
+RewriteCond %{REQUEST_URI} ^/public/pixelapps
+RewriteRule ^ - [F,L]
+
+# -----------------------------------------------------
+# 3. ALLOW REAL FILES & FOLDERS
+# (CSS, JS, images, real index.html)
+# -----------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# -----------------------------------------------------
+# 4. SPA FALLBACK (ROOT + ALL MODULES)
+# -----------------------------------------------------
+# Any non-file URL under /pixelapps/*
+# will fallback to /pixelapps/index.html
+RewriteRule ^ index.html [L]
+
+# -----------------------------------------------------
+# 5. SECURITY HEADERS
+# -----------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

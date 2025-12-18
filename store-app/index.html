@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel Solusindo • System Mapping — Store Ops App (POS)</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===============================
+       PRINT — HARD SAFE (NO CUT)
+       =============================== */
+    @page { size: A4 portrait; margin: 14mm; }
+
+    @media print {
+      html, body { background:#fff !important; color:#000; }
+      .no-print { display:none !important; }
+
+      section, article, .print-avoid, .print-block, pre {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      h1,h2,h3 { break-after: avoid; page-break-after: avoid; }
+
+      pre {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow: visible !important;
+      }
+
+      .sticky { position: static !important; }
+      a { text-decoration:none !important; color:inherit !important; }
+    }
+
+    @media screen {
+      .bg-grid {
+        background-image:
+          linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+<!-- TOP BAR -->
+<div class="no-print sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-8 w-auto">
+      <div>
+        <div class="text-sm font-semibold">System Mapping</div>
+        <div class="text-xs text-slate-500">Pixel Store Ops App • POS & B2B Sales Order</div>
+      </div>
+    </div>
+    <button onclick="window.print()" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">
+      Print / Save PDF
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="bg-grid">
+  <div class="mx-auto max-w-6xl px-4 pt-10 pb-8">
+    <div class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row gap-6 justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-6">
+              <span class="text-xs font-semibold text-slate-500">Proposal-ready • Print-safe A4</span>
+            </div>
+            <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold">
+              Pixel Store Ops App
+            </h1>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Sistem <span class="font-semibold">Point of Sales (POS)</span> dan
+              <span class="font-semibold">Store Daily Operations</span> untuk
+              transaksi retail, Sales Order B2B, daily close, dan audit stok harian
+              dengan integrasi langsung ke <span class="font-semibold">Warehouse Core</span>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 min-w-[260px]">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Frontline</div>
+              <div class="font-bold">POS Cashier</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Business</div>
+              <div class="font-bold">B2B Sales Order</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Control</div>
+              <div class="font-bold">Daily Close</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="text-xs text-slate-500">Truth</div>
+              <div class="font-bold">Inventory Core</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t bg-slate-900 text-white p-4 text-sm grid sm:grid-cols-3 gap-3">
+        <div>POS = Transaction Authority</div>
+        <div>SO = Business Container</div>
+        <div>Warehouse = Stock Authority</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="mx-auto max-w-6xl px-4 pb-12 space-y-6">
+
+<!-- A -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">A. End-to-End Store Operations</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+STORE DAY
+│
+├─ Open Business Day
+├─ Open Shift (Cashier)
+│
+├─ POS Transactions
+│   ├─ Retail Sales
+│   ├─ B2B Sales Order Entry
+│   ├─ Payment
+│   └─ Return / Refund
+│
+├─ Close Shift
+│
+├─ Daily Close (EOD)
+│   ├─ SKU Traffic Detection
+│   ├─ Physical Count (SKU touched today)
+│   ├─ Delta Validation
+│   └─ Day Lock
+│
+└─ Sync Event → Inventory Core
+</pre>
+  </div>
+</section>
+
+<!-- B -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">B. Frontend Hierarchy (Store Ops App)</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+STORE OPS FRONTEND
+│
+├─ Cashier
+│   ├─ POS Terminal
+│   ├─ Payment
+│   └─ Receipt / Return
+│
+├─ Supervisor
+│   ├─ Shift Monitoring
+│   └─ Approval (Return / Void)
+│
+├─ Store Manager
+│   ├─ Daily Close (EOD)
+│   ├─ SKU Audit (Daily)
+│   └─ Store Reports
+│
+└─ Admin (Read Only)
+    └─ Multi-store Monitoring
+</pre>
+  </div>
+</section>
+
+<!-- C -->
+<section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">C. Daily Close & Preventive Stock Audit</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+DAILY CLOSE (EOD)
+│
+├─ Identify SKU Traffic Today
+│   ├─ OUT_SALE
+│   ├─ RETURN
+│   └─ PROJECT_ISSUE (Store)
+│
+├─ Physical Count (Only SKU Touched)
+│
+├─ Delta Calculation
+│
+└─ If Delta ≠ 0
+    └─ Create STOCK_ADJUSTMENT (Next Day)
+</pre>
+
+<p class="mt-3 text-sm text-slate-600">
+Daily close berfungsi sebagai <span class="font-semibold">audit preventif</span>
+untuk mencegah error menumpuk di monthly opname.
+</p>
+  </div>
+</section>
+
+<!-- D -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">D. B2B Sales Order (SO) — Modular & Recipe</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+SALES ORDER (B2B / PROJECT)
+│
+├─ SO Header
+│   ├─ Client & Project Info
+│   ├─ SO Type
+│   └─ Pricing Summary
+│
+├─ SO Lines (Modular)
+│   ├─ PRODUCT
+│   │    └─ SKU → Warehouse
+│   │
+│   ├─ SERVICE
+│   │    ├─ Installation
+│   │    └─ Maintenance
+│   │
+│   ├─ FEE (Non-Physical)
+│   │    ├─ Transport
+│   │    ├─ Admin
+│   │    └─ Mandor / Vendor
+│   │
+│   └─ Discount / Adjustment
+│
+└─ SO Recipe (Optional)
+    └─ Planned SKU for Project Execution
+</pre>
+
+<p class="mt-3 text-sm text-slate-600">
+SO adalah <span class="font-semibold">container bisnis</span>,
+bukan representasi stok. Hanya PRODUCT line yang memicu Warehouse movement.
+</p>
+  </div>
+</section>
+
+<!-- E -->
+<section class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">E. Service & Fee Boundary (Non-Physical Rule)</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+ITEM CLASSIFICATION RULE
+
+PRODUCT (Physical)
+├─ Has SKU
+├─ Has Stock
+├─ Warehouse Managed
+└─ Creates Stock Movement
+
+SERVICE / FEE (Non-Physical)
+├─ No SKU
+├─ No Stock
+├─ SO & Finance Only
+└─ Never Touch Warehouse
+</pre>
+
+<p class="mt-3 text-sm text-slate-600">
+Rule ini menjaga sistem tetap bersih, scalable,
+dan audit-safe untuk B2B, government, dan enterprise.
+</p>
+  </div>
+</section>
+
+<!-- F -->
+<section class="print-break rounded-3xl border border-slate-200 bg-white shadow-sm">
+  <div class="p-6 sm:p-8">
+    <h2 class="text-xl font-extrabold">F. Module Boundary & Integration</h2>
+
+<pre class="mt-4 rounded-2xl bg-slate-50 p-4 text-sm">
+Store Ops App
+│
+├─ POS Events
+├─ Sales Order (Retail & B2B)
+│
+└─ Sync Events
+     ↓
+Inventory Core (Warehouse)
+│   ├─ Stock Movement (Ledger)
+│   └─ Stock Snapshot
+│
+     ↓
+Finance / Reporting / CRM
+</pre>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="print-avoid rounded-3xl border border-slate-200 bg-white shadow-sm mx-auto max-w-6xl mb-10">
+  <div class="p-6 sm:p-8 flex justify-between text-xs text-slate-500">
+    <div class="flex items-center gap-3">
+      <img src="https://pixelsolusindo.com/dmcms/upload-aja/media/view.php?file=watermark-pixel-solusindo.png" class="h-6">
+      <span>Pixel Solusindo</span>
+    </div>
+    <div>Store Ops App • System Mapping • v1</div>
+  </div>
+</footer>
+
+</body>
+</html>

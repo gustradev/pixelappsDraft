@@ -1,0 +1,257 @@
+Pixel Account Team App
+Government & Strategic Account (Presales–Driven)
+
+Dokumen ini adalah revisi arsitektur Account Team Pixel Solusindo dengan kondisi saat ini:
+
+Account Team baru 2 orang
+
+Fokus utama: Presales (technical proposal & RAB)
+
+Eksekusi teknis dibantu Technician Team
+
+Legal & procurement third-party (satu grup, beda PT)
+
+Admin support belum dedicated (dirangkap Account Lead)
+
+1. Positioning (Revised)
+1.1 Fungsi Utama Account Team (Saat Ini)
+ACCOUNT TEAM (2 PERSON)
+├── Presales Lead
+│   ├── Client handling
+│   ├── Pitching & negotiation
+│   ├── Proposal owner
+│   └── RAB owner
+│
+└── Presales Support
+    ├── Data gathering
+    ├── Drafting proposal
+    ├── Koordinasi teknisi
+    └── Document tracking
+
+
+📌 Account Team ≠ Sales Volume
+📌 Account Team = Presales + Relationship + Continuity
+
+2. Updated Scope of Account Team App
+
+Account Team App tidak mengurus eksekusi, tapi:
+
+Mengelola account bernilai besar
+
+Mengelola presales lifecycle
+
+Menjadi hub koordinasi teknis
+
+Menjadi owner dokumen & RAB
+
+Menjaga relationship jangka panjang
+
+3. Account Object (Tetap, Lebih Detail)
+ACCOUNT (INSTITUTION)
+├── Institution Type
+│   ├── Dinas
+│   ├── Desa / BUMDes
+│   ├── Sekolah Negeri
+│   ├── Kampus
+│   ├── Bank Pemerintah
+│   ├── BUMD / BUMN
+│
+├── Legal Identity
+│   ├── Nama Instansi
+│   ├── Alamat resmi
+│   ├── NPWP (jika ada)
+│
+├── Location & Coordinates
+│   ├── OSM Coordinate (lat,lng)
+│   ├── Address detail
+│   └── Notes akses lokasi
+│
+├── Stakeholders
+│   ├── Kepala Instansi
+│   ├── Sekretaris
+│   ├── Bendahara
+│   ├── Tim Teknis
+│   └── Procurement
+│
+└── Relationship Status
+
+
+📌 Coordinate wajib, karena:
+
+Survey
+
+Topologi
+
+Project & teknisi
+
+4. Revised Account Lifecycle (Presales-Centric)
+ACCOUNT LIFECYCLE (REVISED)
+│
+├── Targeted
+│
+├── Approached
+│
+├── Pitching
+│
+├── Technical Discussion
+│
+├── Presales Proposal
+│   ├── Technical Proposal
+│   └── RAB
+│
+├── Budget Alignment
+│
+├── Procurement / Legal
+│
+├── Project Awarded
+│
+└── Relationship Continuation
+
+5. Presales Core Flow (KEY UPDATE)
+5.1 Presales Trigger
+
+Presales dimulai setelah Pitching diterima.
+
+Pitching OK
+   ↓
+Presales Mode ON
+
+5.2 Presales Data Structure
+PRESALES
+├── Presales ID
+├── Account ID
+├── Project Type
+│   ├── CCTV
+│   ├── Network
+│   ├── Hybrid
+│   └── Pengadaan Barang
+│
+├── Scope Summary
+├── Required Survey
+└── Status
+
+6. Technical Proposal Flow (Terhubung ke Technician App)
+6.1 Jika Project Bersifat Teknis (CCTV / Network)
+Account Team App
+│
+├── Request Technical Support
+│    ↓
+│  Technician App
+│    ├── Survey
+│    ├── Topologi
+│    ├── Estimasi material
+│    └── Estimasi effort
+│
+└── Back to Account App
+     ├── Technical Proposal
+     └── RAB
+
+
+📌 Technician App tidak membuat proposal,
+📌 Technician App menyuplai DATA TEKNIS.
+
+6.2 Technical Proposal Artifacts
+TECHNICAL PROPOSAL
+├── Project Description
+├── Site Layout
+├── Topologi (CCTV / Network)
+├── Device Placement
+├── Material List (SKU)
+├── Implementation Method
+└── Assumptions & Notes
+
+7. RAB Flow (Multi Source)
+7.1 RAB Components
+RAB
+├── Material Cost
+│   └── From Store / Warehouse (SKU)
+│
+├── Service Cost
+│   └── Installation / Maintenance
+│
+├── Presales Cost
+│   └── Survey / Design
+│
+├── Third Party Cost
+│   └── Legal / Procurement (cost bisa 0)
+│
+└── Margin / Buffer
+
+7.2 Third Party Treatment (Important)
+THIRD PARTY
+├── Vendor Name
+├── PT / Entity
+├── Role
+│   ├── Legal
+│   ├── Procurement
+│   └── Consultant
+├── Cost
+│   ├── 0 (allowed)
+│   └── >0
+└── Notes
+
+
+📌 Walau cost = 0, tetap dicatat
+📌 Untuk audit & future cost reference
+
+8. Jika Hanya Pengadaan Barang (Non Teknis)
+
+Flow lebih simpel:
+
+Account Team App
+│
+├── Create Presales
+│
+├── Select SKU
+│    ↓
+│  Store App
+│    └── Price & Availability
+│
+└── RAB → SO
+
+
+📌 Tidak lewat Technician App
+📌 Warehouse & SO App yang aktif
+
+9. SLA & KPI (Disesuaikan Realistis)
+9.1 Account Team SLA (Internal)
+ACCOUNT SLA
+├── Pitching Response Time
+├── Proposal Turnaround Time
+├── RAB Revision Cycle
+├── Follow-up Frequency
+└── Active Account Coverage
+
+9.2 Presales SLA
+PRESALES SLA
+├── Survey Request → Done
+├── Technical Data Ready
+├── Proposal Draft
+├── Proposal Final
+└── Budget Alignment Time
+
+
+📌 SLA tidak dihitung harian, tapi stage-based
+
+10. Reporting (Simple & Useful)
+REPORTING
+├── Active Accounts
+├── Presales In Progress
+├── Proposal Value Pipeline
+├── Won / Lost (Value)
+└── Repeat Opportunity Count
+
+11. Integration Summary
+Account Team App
+│
+├── Technician App
+│   └── Survey & Technical Data
+│
+├── Store App
+│   └── SKU & Pricing
+│
+├── Warehouse System
+│   └── Availability (read)
+│
+└── Project Ops
+    └── After Project Awarded   
